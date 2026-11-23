@@ -7,12 +7,10 @@ Me comprometo a cumplir las siguientes reglas durante el desarrollo de este proy
 3. Declaro en cada entrega el uso relevante de IA y guardo los prompts en `/prompts`.
 4. Respondo por todo lo que entrego, lo haya escrito yo o la IA.
 5. No guardo secretos en el repositorio: el archivo `.env` está en `.gitignore`.
-6. Defino qué comandos puede ejecutar el agente sin pedirme confirmación:
 
-| Comandos que el agente puede ejecutar sin confirmación | Comandos que requieren mi confirmación |
-| --- | --- |
-| (complete) | (complete) |
+## Aceptación 
+Leí esta política y la acepto. Respondo por todo lo que entrego, lo haya escrito o no la IA.
 
-**Nombre:** (complete)
+**Nombre:** Emmanuel Lara Cueto
 
-**Fecha:** (complete)
+**Fecha:** 2026-11-23
