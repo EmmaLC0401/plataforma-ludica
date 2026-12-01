@@ -4,19 +4,20 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Estado actual
 
-La aplicación FastAPI conserva el estado de plantilla: ofrece la página de inicio (`/`),
-el indicador de salud (`/salud`), los datos del proyecto (`/api/proyecto`), la versión
-del proyecto (`/api/version`) y la documentación (`/docs`). Incluye recursos de PWA y
-siete pruebas de ejemplo en `tests/test_inicio.py`. El prompt y el resultado del cambio
-del endpoint están registrados en `prompts/semana-1-version.md`.
+La aplicación FastAPI ofrece la página de inicio (`/`), el indicador de salud (`/salud`),
+los datos del proyecto (`/api/proyecto`), la versión (`/api/version`) y la documentación
+(`/docs`), además de recursos de PWA. Al iniciar crea las tablas de SQLModel. Los modelos
+`Clase`, `Nino`, `Actividad`, `Pregunta` e `Intento` están definidos en `app/modelos/`;
+`app/db.py` configura el motor desde `DATABASE_URL` y proporciona la dependencia de sesión.
+El modelo ER está documentado en `specs/plan.md`.
 
-La prueba específica de `/api/version` pasó y Ruff no reportó problemas en los archivos
-Python modificados. No se ejecutó la suite completa.
+Ruff pasó, las siete pruebas existentes pasaron y `python -c "import app.main"` terminó
+sin errores usando el entorno virtual del proyecto. También se verificó en SQLite en
+memoria la creación de tablas y la lectura de opciones JSON.
 
-Todavía no hay lógica de cursos o sesiones, modelos de datos funcionales ni conexión a
-una base de datos. `app/servicios/` y `app/modelos/` solo contienen sus archivos
-iniciales, y `specs/spec.md` sigue siendo una plantilla con marcadores.
-`specs/dudas-encargo.md` contiene ocho dudas sobre el encargo y la mecánica.
+Todavía no hay lógica de cursos o sesiones en servicios ni datos iniciales cargados.
+`specs/spec.md` contiene las seis historias del MVP; las dudas sin respuesta siguen
+registradas allí.
 
 ## Decisiones
 
@@ -26,5 +27,5 @@ iniciales, y `specs/spec.md` sigue siendo una plantilla con marcadores.
 
 ## Siguiente paso
 
-Completar `specs/spec.md` con historias y criterios de aceptación antes de implementar
-la lógica del producto.
+Implementar la carga del contenido inicial definido en `specs/spec.md` y añadir pruebas de
+aceptación para las reglas de niveles y el registro de intentos.
