@@ -15,9 +15,12 @@ Ruff pasó, las siete pruebas existentes pasaron y `python -c "import app.main"`
 sin errores usando el entorno virtual del proyecto. También se verificó en SQLite en
 memoria la creación de tablas y la lectura de opciones JSON.
 
-Todavía no hay lógica de cursos o sesiones en servicios ni datos iniciales cargados.
+La API de actividades de H1 permite crear, listar, consultar, actualizar y eliminar
+actividades con sus preguntas; las validaciones del contrato se aplican mediante esquemas
+Pydantic. La lógica de cursos o sesiones y la carga de datos iniciales siguen pendientes.
 `specs/spec.md` contiene las seis historias del MVP; las dudas sin respuesta siguen
-registradas allí.
+registradas allí. `prompt-corregido.md` incluye un ejemplo de actividad para el nivel 1
+con cinco preguntas de vocabulario de animales en inglés.
 
 ## Decisiones
 
@@ -27,5 +30,5 @@ registradas allí.
 
 ## Siguiente paso
 
-Implementar la carga del contenido inicial definido en `specs/spec.md` y añadir pruebas de
-aceptación para las reglas de niveles y el registro de intentos.
+Implementar la carga del contenido inicial definido en `specs/spec.md` y las historias
+pendientes de sesiones, niveles y registro de intentos.
