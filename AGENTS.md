@@ -84,3 +84,4 @@ ruff check .
 Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el error.
 
 - No hacer commit ni push: los hace el desarrollador.
+- Ejecutar Ruff antes de las pruebas y corregir el orden de imports que marque el linter.
