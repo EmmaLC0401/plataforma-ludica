@@ -17,10 +17,11 @@ memoria la creación de tablas y la lectura de opciones JSON.
 
 La API de actividades de H1 permite crear, listar, consultar, actualizar y eliminar
 actividades con sus preguntas; las validaciones del contrato se aplican mediante esquemas
-Pydantic. La lógica de cursos o sesiones y la carga de datos iniciales siguen pendientes.
+Pydantic. Al iniciar, la aplicación carga una clase, tres niños y tres actividades del
+curso si todavía no existe ninguna clase. La lógica de sesiones y progreso sigue pendiente.
 `specs/spec.md` contiene las seis historias del MVP; las dudas sin respuesta siguen
-registradas allí. `prompt-corregido.md` incluye un ejemplo de actividad para el nivel 1
-con cinco preguntas de vocabulario de animales en inglés.
+registradas allí. `prompt-correccion.md` incluye un ejemplo de pregunta de vocabulario
+de animales, con enunciado en español y opciones en inglés.
 
 ## Decisiones
 
@@ -30,5 +31,4 @@ con cinco preguntas de vocabulario de animales en inglés.
 
 ## Siguiente paso
 
-Implementar la carga del contenido inicial definido en `specs/spec.md` y las historias
-pendientes de sesiones, niveles y registro de intentos.
+Implementar las historias pendientes de sesiones, niveles y registro de intentos.
