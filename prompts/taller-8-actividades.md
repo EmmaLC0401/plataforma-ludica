@@ -1,23 +1,55 @@
-Prompts del taller 8
-Prompts del ejemplo de la guía (curso Música, mecánica Vidas). Antes de enviarlos se aplica la Adaptación que indica la guía en cada paso: el curso y los ejemplos se reemplazan por los propios.
-Actividad 1. Especificación del MVP (paso 3)
+# Taller 8: especificación, modelo de datos y actividades
+
+Curso: Inglés. Mecánica: Niveles.
+
+## Especificación
+
+**Objetivo:** redactar specs/spec.md con las seis historias del MVP.
+**Herramienta y modelo:** Copilot SDK en VS Code; el modelo utilizado no quedó registrado en el historial local.
+**Prompt:**
+```text
+## Rol
+Actúa como analista de requisitos de software.
+
+## Objetivo
+Redactar en specs/spec.md la especificación del MVP de la plataforma, con la estructura que ya tiene ese archivo.
+
+## Contexto
+Lee AGENTS.md, specs/encargo.md, specs/ficha-mecanica.md, specs/dudas-encargo.md y specs/respuestas-cliente.md. Cuando una respuesta del cliente contradiga un supuesto de dudas-encargo.md, prevalece la respuesta del cliente.
+
+## Restricciones
+- Incluye exactamente estas seis historias de usuario:
+  H1. El docente gestiona las actividades del curso.
+  H2. La plataforma inicia con contenido del curso.
+  H3. El niño entra con el código de la clase, su alias y un avatar.
+  H4. El niño resuelve una actividad y sabe de inmediato si acertó.
+  H5. La plataforma aplica la regla de la mecánica.
+  H6. El docente consulta el progreso de cada niño.
+- Cada historia tiene al menos dos criterios Dado/Cuando/Entonces, con los valores exactos de specs/respuestas-cliente.md.
+- Todas las actividades son preguntas con 3 o 4 opciones y una respuesta correcta. Los demás tipos de actividad del encargo van en la sección Fuera de alcance.
+- Las dudas que no responde el cliente van en Dudas abiertas, con el supuesto de dudas-encargo.md.
+- En la tabla de Dudas abiertas, la columna Respuesta del cliente se renombra como Supuesto, porque esas dudas no tienen respuesta del cliente.
+- Modifica solo specs/spec.md.
+
+## Formato de salida
+Antes de escribir, muestra la lista de historias con sus criterios resumidos en una línea cada uno y espera mi aprobación.
+
+## Ejemplo
+H5. Como niño, quiero tener vidas durante la actividad, para sentir el reto de no equivocarme.
+- Dado que el niño inicia una actividad, cuando aparece la primera pregunta, entonces tiene 3 vidas.
+- Dado que el niño tiene 1 vida, cuando responde una pregunta de forma incorrecta, entonces la actividad termina y se muestra el mensaje «Sin vidas».
+
+## Criterio de éxito
+Las seis historias tienen al menos dos criterios cada una y ningún criterio usa términos vagos como rápido, fácil o adecuado.
 ```
+**Resultado:** produjo la especificación completa en specs/spec.md con las seis historias, sus criterios comprobables, los requisitos funcionales y no funcionales, los casos límite y las dudas abiertas. Los criterios conservaron las respuestas del cliente y excluyeron de la mecánica las actividades distintas de preguntas de opción múltiple. No fue necesario corregir criterios; la revisión confirmó que no quedaron términos vagos ni funcionalidades no solicitadas.
 
-**Comprobación:** la terminal responde Switched to a new branch 'taller-8/actividades' y la barra inferior del editor muestra el nombre de la rama.
+## Modelo de datos
 
-### Paso 2. Registrar las respuestas del cliente
-
-1. Se crea el archivo specs/respuestas-cliente.md.
-2. Se copian en él, desde el anexo A de esta guía, la sección «Para todas las mecánicas», la lista de avatares y la sección de la mecánica propia. Las secciones de las demás mecánicas no se copian.
-3. Se guarda con Ctrl+S.
-
-### Paso 3. Pedir la especificación al agente
-
-1. Se abre el chat de Copilot con Ctrl+Alt+I, se inicia una conversación nueva con New Chat y se verifican el modo Interactive y los permisos Manual.
-2. Se envía el prompt del recuadro. Está construido con la plantilla de prompts/plantilla.md.
-```
-Actividad 2. Modelo de datos (paso 1)
-```
+**Objetivo:** crear los modelos, app/db.py y el diagrama entidad-relación.
+**Herramienta y modelo:** Copilot SDK en VS Code; el modelo utilizado no quedó registrado en el historial local.
+**Prompt:**
+```text
 ## Rol
 Actúa como desarrollador backend con experiencia en FastAPI y SQLModel.
 
@@ -48,13 +80,19 @@ Contrato de datos:
 Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
 
 ## Ejemplo
-Pregunta(enunciado="¿Qué instrumento se toca soplando?", opciones=["Guitarra", "Flauta", "Maracas"], respuesta_correcta="Flauta", actividad_id=1)
+Pregunta(enunciado="¿Cuál es la palabra en inglés para «perro»?", opciones=["dog", "cat", "bird"], respuesta_correcta="dog", actividad_id=1)
 
 ## Criterio de éxito
-python -m pytest -v pasa todas las pruebas existentes, ruff check . no reporta errores y la aplicación arranca con uvicorn app.main:app --reload. Si después de 3 intentos no se cumple, detente y explica el problema.
+python -m pytest -v pasa todas las pruebas existentes, ruff check . no reporta errores y el comando python -c "import app.main" termina sin errores. No dejes ningún servidor en ejecución. Si después de 3 intentos no se cumple, detente y explica el problema.
 ```
-Actividad 4. API de actividades (paso 1)
-```
+**Resultado:** creó los cinco modelos SQLModel, configuró app/db.py con DATABASE_URL y SQLite por defecto, añadió el ciclo de vida que crea las tablas y documentó el diagrama ER en Mermaid. Requirió una sola implementación aprobada; no fue necesario corregir el contrato ni las pruebas. La revisión confirmó que Ruff pasó, las 7 pruebas existentes pasaron y app/main.py pudo importarse. También se verificó la creación de tablas y la lectura de opciones JSON.
+
+## API de actividades
+
+**Objetivo:** implementar el CRUD de actividades hasta que pasen las pruebas de aceptación.
+**Herramienta y modelo:** Copilot SDK en VS Code; el modelo utilizado no quedó registrado en el historial local.
+**Prompt:**
+```text
 ## Rol
 Actúa como desarrollador backend con experiencia en FastAPI y SQLModel.
 
@@ -74,6 +112,7 @@ Contrato de la API:
 ## Restricciones
 - La lógica va en app/servicios/actividades.py y las rutas en app/rutas/actividades.py, sin lógica de negocio. El router se registra en app/main.py.
 - Las validaciones se declaran en esquemas de Pydantic para que FastAPI responda 422.
+- El router usa tags=["Actividades"], para que /docs agrupe las operaciones en la sección Actividades.
 - La sesión se recibe con Annotated[Session, Depends(obtener_sesion)], porque Ruff rechaza Depends como valor por defecto (regla B008).
 - No modifiques ningún archivo de la carpeta tests.
 - No agregues dependencias.
@@ -82,18 +121,24 @@ Contrato de la API:
 Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
 
 ## Ejemplo
-POST /api/actividades con {"titulo": "Instrumentos musicales", "orden": 1, "preguntas": [{"enunciado": "¿Qué instrumento se toca soplando?", "opciones": ["Guitarra", "Flauta", "Maracas"], "respuesta_correcta": "Flauta"}, y cuatro preguntas más]} responde 201 con la misma actividad, su id y el id de cada pregunta.
+POST /api/actividades con {"titulo": "Nivel 1: animales en inglés", "orden": 1, "preguntas": [{"enunciado": "¿Cuál es la palabra en inglés para «perro»?", "opciones": ["dog", "cat", "bird"], "respuesta_correcta": "dog"}, {"enunciado": "¿Cuál es la palabra en inglés para «gato»?", "opciones": ["cat", "bird", "fish"], "respuesta_correcta": "cat"}, {"enunciado": "¿Cuál es la palabra en inglés para «pájaro»?", "opciones": ["bird", "fish", "horse"], "respuesta_correcta": "bird"}, {"enunciado": "¿Cuál es la palabra en inglés para «pez»?", "opciones": ["fish", "dog", "cat"], "respuesta_correcta": "fish"}, {"enunciado": "¿Cuál es la palabra en inglés para «caballo»?", "opciones": ["horse", "cat", "bird"], "respuesta_correcta": "horse"}]} responde 201 con la misma actividad, su id y el id de cada pregunta. Como el campo orden es 1, corresponde al primer nivel, que está abierto al inicio.
 
 ## Criterio de éxito
 python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_actividades.py, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
 ```
-Actividad 5. Contenido inicial del curso (paso 2)
-```
+**Resultado:** necesitó 1 intento. Implementó las operaciones CRUD y las consultas persistentes en app/servicios/actividades.py, los esquemas y rutas HTTP en app/rutas/actividades.py y el registro del router en app/main.py. Ruff pasó y las 19 pruebas pasaron. No fue necesario corregir una prueba ni cambiar el diseño; solo se aplicó la validación Pydantic exigida y Annotated[Session, Depends(obtener_sesion)] para evitar B008.
+
+## Contenido inicial
+
+**Objetivo:** cargar 3 actividades de 5 preguntas del curso.
+**Herramienta y modelo:** Copilot SDK en VS Code; el modelo utilizado no quedó registrado en el historial local.
+**Prompt:**
+```text
 ## Rol
 Actúa como desarrollador backend y diseñador de contenidos educativos para niños de 6 a 10 años.
 
 ## Objetivo
-Crear en app/datos_iniciales.py la función cargar_datos_iniciales(sesion), que carga el contenido inicial del curso Música, y llamarla en el ciclo de vida de app/main.py después de crear_tablas().
+Crear en app/datos_iniciales.py la función cargar_datos_iniciales(sesion), que carga el contenido inicial del curso Ingles, y llamarla en el ciclo de vida de app/main.py después de crear_tablas().
 
 ## Contexto
 Lee AGENTS.md, specs/encargo.md, specs/respuestas-cliente.md, app/modelos/__init__.py, app/main.py y tests/aceptacion/test_datos_iniciales.py.
@@ -109,31 +154,9 @@ Lee AGENTS.md, specs/encargo.md, specs/respuestas-cliente.md, app/modelos/__init
 Antes de escribir código, muestra los títulos de las 3 actividades y sus 15 preguntas con sus opciones y la respuesta correcta, y espera mi aprobación.
 
 ## Ejemplo
-Actividad 1: «Instrumentos musicales». Pregunta: «¿Qué instrumento tiene teclas blancas y negras?». Opciones: Piano, Tambor, Flauta. Respuesta correcta: Piano.
+Actividad 1: «Animales en inglés». Pregunta: «¿Cuál es la palabra en inglés para «perro»?». Opciones: dog, cat, bird. Respuesta correcta: dog.
 
 ## Criterio de éxito
 python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_datos_iniciales.py, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
 ```
-Extra 1. Página de actividades
-```
-## Rol
-Actúa como desarrollador web con experiencia en FastAPI y Jinja2.
-
-## Objetivo
-Agregar la página GET /actividades, que muestra cada actividad en una tarjeta con su título, su descripción y el número de preguntas, y un enlace a esa página desde app/templates/inicio.html.
-
-## Contexto
-Lee AGENTS.md, app/rutas/paginas.py, app/servicios/actividades.py, app/templates/base.html, app/templates/inicio.html y app/static/estilos.css.
-
-## Restricciones
-- La página extiende base.html y reutiliza las clases de estilos.css.
-- La ruta obtiene los datos con el servicio de actividades existente.
-- Escribe primero la prueba en tests/test_paginas.py: la página responde 200 y muestra el título de una actividad creada en la prueba. La prueba usa una base de datos en memoria, con el mismo método de tests/aceptacion/conftest.py.
-- No modifiques las pruebas existentes ni agregues dependencias.
-
-## Formato de salida
-Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
-
-## Criterio de éxito
-python -m pytest -v pasa todas las pruebas y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
-```
+**Resultado:** cargó una clase llamada «Clase de ejemplo» con código ABC123, tres niños ficticios y las actividades «Animales en inglés», «Colores en inglés» y «Números en inglés», cada una con 5 preguntas y 3 opciones. Revisaron y aprobaron las 15 preguntas del contenido inicial; no fue necesario corregir ninguna pregunta por contenido. La implementación pasó Ruff y las 21 pruebas, y comprobó que una segunda carga no duplica los datos.
