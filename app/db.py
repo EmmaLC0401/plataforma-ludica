@@ -5,7 +5,7 @@ from collections.abc import Generator
 
 from sqlmodel import Session, SQLModel, create_engine
 
-from app.modelos import Actividad, Clase, Intento, Nino, Pregunta
+from app.modelos import Actividad, Clase, Docente, Intento, Nino, Pregunta
 
 URL_BASE_DATOS = os.environ.get("DATABASE_URL", "sqlite:///./plataforma.db")
 ARGUMENTOS_CONEXION = {"check_same_thread": False} if URL_BASE_DATOS.startswith("sqlite") else {}
@@ -20,6 +20,7 @@ def crear_tablas() -> None:
         tables=[
             Clase.__table__,
             Nino.__table__,
+            Docente.__table__,
             Actividad.__table__,
             Pregunta.__table__,
             Intento.__table__,

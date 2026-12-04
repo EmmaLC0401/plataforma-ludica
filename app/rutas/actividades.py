@@ -8,6 +8,7 @@ from sqlmodel import Session
 
 from app.db import obtener_sesion
 from app.modelos import Actividad, Pregunta
+from app.rutas.dependencias import DocenteDep
 from app.servicios import actividades as servicio_actividades
 
 router = APIRouter(tags=["Actividades"])
@@ -93,6 +94,7 @@ def listar_actividades(
 def crear_actividad(
     datos: ActividadEntrada,
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    docente: DocenteDep,
 ) -> ActividadRespuesta:
     """Crea una actividad con sus preguntas."""
     actividad = _modelo_actividad(datos)
@@ -120,6 +122,7 @@ def actualizar_actividad(
     actividad_id: int,
     datos: ActividadEntrada,
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    docente: DocenteDep,
 ) -> ActividadRespuesta:
     """Reemplaza los datos y las preguntas de una actividad."""
     cambios = _modelo_actividad(datos)
@@ -140,6 +143,7 @@ def actualizar_actividad(
 def eliminar_actividad(
     actividad_id: int,
     sesion: Annotated[Session, Depends(obtener_sesion)],
+    docente: DocenteDep,
 ) -> Response:
     """Elimina una actividad y sus preguntas."""
     if not servicio_actividades.eliminar_actividad(sesion, actividad_id):

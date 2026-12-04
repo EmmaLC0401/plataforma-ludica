@@ -1,8 +1,11 @@
 """Carga el contenido inicial del curso cuando la base de datos está vacía."""
 
+import os
+
 from sqlmodel import Session, select
 
-from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.modelos import Actividad, Clase, Docente, Nino, Pregunta
+from app.servicios.docentes import crear_docente
 
 DATOS_ACTIVIDADES = (
     {
@@ -97,3 +100,12 @@ def cargar_datos_iniciales(sesion: Session) -> None:
         )
 
     sesion.commit()
+
+
+def cargar_docente_inicial(sesion: Session) -> None:
+    """Crea el docente predeterminado si hay contraseña configurada y no existe."""
+    contrasena = os.getenv("DOCENTE_CONTRASENA")
+    if not contrasena or sesion.exec(select(Docente).limit(1)).first() is not None:
+        return
+
+    crear_docente(sesion, "docente", contrasena)
