@@ -25,8 +25,10 @@ Colombia; la pantalla de juego registra el resultado al completar todas las preg
 El docente ingresa con usuario y contraseña almacenada mediante PBKDF2-SHA256; el acceso se
 mantiene en la sesión y protege la creación, actualización y eliminación de actividades. Si
 `DOCENTE_CONTRASENA` está configurada y aún no hay docentes, el inicio crea el usuario `docente`.
+El docente también consulta el reporte de intentos, actividades distintas y tiempo acumulado
+por niño, con búsqueda por alias en la API y en la página protegida.
 
-Ruff pasó y las 66 pruebas pasaron con el entorno virtual del proyecto. También se verificaron
+Ruff pasó y las 71 pruebas pasaron con el entorno virtual del proyecto. También se verificaron
 la mecánica Niveles, los enlaces y redirects de niveles, la página de actividad, la carga de
 `juego.js`, el cierre de sesión y, en SQLite en memoria, la creación de tablas y la lectura
 de opciones JSON.
@@ -55,6 +57,9 @@ de opciones JSON.
 | 2026-12-04 | Registrar «Regla de la mecánica» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt y los resultados de la implementación de Niveles. |
 | 2026-12-04 | Implementar el acceso del docente y proteger la gestión de actividades. | Guardar hashes PBKDF2-SHA256, mantener la autenticación en sesión y crear el docente inicial desde `DOCENTE_CONTRASENA`. |
 | 2026-12-04 | Registrar «Acceso del docente» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt, los criterios de aceptación y el resultado de la implementación. |
+| 2026-12-04 | Ajustar el ejemplo de `prompt9.md` a los alias iniciales. | Usar `colibri` y `tortuga`, coherentes con `app/datos_iniciales.py`. |
+| 2026-12-04 | Implementar el reporte de progreso del docente. | Consultar intentos, actividades distintas y tiempo acumulado por niño, con filtro por alias y página autenticada. |
+| 2026-12-04 | Registrar «Reporte al docente» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt, las validaciones y los resultados de la implementación del reporte. |
 
 ## Siguiente paso
 
