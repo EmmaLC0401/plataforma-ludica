@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Elige tu alias y avatar{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <h1>Elige tu alias y avatar</h1>
+  <p class="subtitulo">Clase {{ codigo }}</p>
+  <section class="tarjeta">
+    <form action="/entrar/{{ codigo }}" method="post">
+      <label for="nino_id">Tu alias</label>
+      <select id="nino_id" name="nino_id" required>
+        {% for nino in ninos %}
+        <option value="{{ nino.id }}">{{ nino.alias }}</option>
+        {% endfor %}
+      </select>
+
+      <fieldset>
+        <legend>Elige un avatar</legend>
+        {% for avatar in avatares %}
+        <label>
+          <input type="radio" name="avatar" value="{{ avatar }}" required>
+          <img
+            src="/static/avatares/{{ avatar }}.svg"
+            alt="{{ avatar }}"
+            width="80"
+            height="80"
+          >
+        </label>
+        {% endfor %}
+      </fieldset>
+
+      <button class="boton boton-principal" type="submit">Entrar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}
