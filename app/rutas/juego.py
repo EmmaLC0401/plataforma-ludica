@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.modelos import Nino
 from app.rutas.dependencias import SesionDep, nino_actual
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 
 router = APIRouter(tags=["Juego"])
 
@@ -133,6 +134,8 @@ def crear_intento(
     if intento is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
 
+    assert nino.id is not None
+    servicio_mecanica.al_registrar_intento(sesion, nino.id)
     assert intento.id is not None
     return IntentoSalida(
         id=intento.id,
@@ -142,3 +145,13 @@ def crear_intento(
         porcentaje=intento.aciertos / intento.total * 100,
         fecha=intento.fecha,
     )
+
+
+@router.get("/api/progreso")
+def consultar_progreso(
+    sesion: SesionDep,
+    nino: Annotated[Nino, Depends(nino_actual)],
+) -> dict[str, list[int]]:
+    """Devuelve el progreso del niño autenticado."""
+    assert nino.id is not None
+    return servicio_mecanica.progreso(sesion, nino.id)

@@ -11,6 +11,7 @@ from app import proyecto
 from app.rutas.dependencias import SesionDep
 from app.servicios import actividades as servicio_actividades
 from app.servicios import juego as servicio_juego
+from app.servicios import mecanica as servicio_mecanica
 from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -114,11 +115,16 @@ def pagina_juego(request: Request, sesion: SesionDep):
     if nino is None:
         return RedirectResponse("/entrar", status_code=status.HTTP_303_SEE_OTHER)
 
+    assert nino.id is not None
     actividades = servicio_actividades.listar_actividades(sesion)
     return plantillas.TemplateResponse(
         request,
         "juego.html",
-        {"nino": nino, "actividades": actividades},
+        {
+            "nino": nino,
+            "actividades": actividades,
+            "progreso": servicio_mecanica.progreso(sesion, nino.id),
+        },
     )
 
 
@@ -133,10 +139,27 @@ def pagina_jugar(request: Request, actividad_id: int, sesion: SesionDep):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
 
     actividad, _ = resultado
+    assert nino.id is not None
+    if actividad.orden not in servicio_mecanica.niveles_abiertos(sesion, nino.id):
+        return RedirectResponse("/juego", status_code=status.HTTP_303_SEE_OTHER)
+
+    actividades = servicio_actividades.listar_actividades(sesion)
+    siguiente_orden = next(
+        (
+            otra.orden
+            for otra, _ in actividades
+            if otra.orden > actividad.orden
+        ),
+        None,
+    )
     return plantillas.TemplateResponse(
         request,
         "jugar.html",
-        {"actividad": actividad, "nino": nino},
+        {
+            "actividad": actividad,
+            "nino": nino,
+            "siguiente_orden": siguiente_orden,
+        },
     )
 
 
