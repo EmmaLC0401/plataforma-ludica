@@ -9,6 +9,8 @@ from fastapi.templating import Jinja2Templates
 
 from app import proyecto
 from app.rutas.dependencias import SesionDep
+from app.servicios import actividades as servicio_actividades
+from app.servicios import juego as servicio_juego
 from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
@@ -97,6 +99,51 @@ def confirmar_ingreso(
     assert nino.id is not None
     request.session["nino_id"] = nino.id
     return RedirectResponse("/juego", status_code=status.HTTP_303_SEE_OTHER)
+
+
+def _nino_de_sesion(request: Request, sesion: SesionDep):
+    nino_id = request.session.get("nino_id")
+    if not isinstance(nino_id, int):
+        return None
+    return servicio_ninos.obtener_nino(sesion, nino_id)
+
+
+@router.get("/juego", response_class=HTMLResponse)
+def pagina_juego(request: Request, sesion: SesionDep):
+    nino = _nino_de_sesion(request, sesion)
+    if nino is None:
+        return RedirectResponse("/entrar", status_code=status.HTTP_303_SEE_OTHER)
+
+    actividades = servicio_actividades.listar_actividades(sesion)
+    return plantillas.TemplateResponse(
+        request,
+        "juego.html",
+        {"nino": nino, "actividades": actividades},
+    )
+
+
+@router.get("/juego/{actividad_id}", response_class=HTMLResponse)
+def pagina_jugar(request: Request, actividad_id: int, sesion: SesionDep):
+    nino = _nino_de_sesion(request, sesion)
+    if nino is None:
+        return RedirectResponse("/entrar", status_code=status.HTTP_303_SEE_OTHER)
+
+    resultado = servicio_juego.obtener_actividad(sesion, actividad_id)
+    if resultado is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+
+    actividad, _ = resultado
+    return plantillas.TemplateResponse(
+        request,
+        "jugar.html",
+        {"actividad": actividad, "nino": nino},
+    )
+
+
+@router.post("/salir")
+def salir(request: Request) -> RedirectResponse:
+    request.session.clear()
+    return RedirectResponse("/entrar", status_code=status.HTTP_303_SEE_OTHER)
 
 
 @router.get("/sw.js")
