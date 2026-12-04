@@ -7,6 +7,7 @@
   id="juego"
   class="contenedor"
   data-actividad-id="{{ actividad.id }}"
+  data-siguiente-orden="{{ siguiente_orden if siguiente_orden is not none else '' }}"
   aria-busy="true"
 >
   <p class="subtitulo">Jugando como {{ nino.alias }}</p>

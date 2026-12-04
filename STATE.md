@@ -23,9 +23,10 @@ la sesión mediante `SessionMiddleware`. El niño puede listar y abrir actividad
 preguntas con retroalimentación del servidor y guardar intentos con duración y fecha de
 Colombia; la pantalla de juego registra el resultado al completar todas las preguntas.
 
-Ruff pasó y las 46 pruebas pasaron con el entorno virtual del proyecto. También se verificaron
-la página de actividad, la carga de `juego.js`, el cierre de sesión y, en SQLite en memoria,
-la creación de tablas y la lectura de opciones JSON.
+Ruff pasó y las 54 pruebas pasaron con el entorno virtual del proyecto. También se verificaron
+la mecánica Niveles, los enlaces y redirects de niveles, la página de actividad, la carga de
+`juego.js`, el cierre de sesión y, en SQLite en memoria, la creación de tablas y la lectura
+de opciones JSON.
 
 ## Decisiones
 
@@ -39,14 +40,18 @@ la creación de tablas y la lectura de opciones JSON.
 | 2026-12-01 | Registrar los resultados del Taller 8 en `prompts/taller-8-actividades.md`. | Conservar trazabilidad de los prompts, los resultados y las correcciones realizadas. |
 | 2026-12-04 | Corregir el ejemplo del Taller 9 con los datos iniciales reales. | Mantener el código `ABC123` y el alias `colibri` coherentes con `app/datos_iniciales.py`. |
 | 2026-12-04 | Adaptar el ejemplo de `prompt9.md` a una pregunta de la carga inicial. | Mostrar una respuesta incorrecta (`cat`) y la correcta (`dog`) para la pregunta sobre «perro» en inglés. |
+| 2026-12-04 | Reemplazar el ejemplo de `prompt9.md` por un caso exacto de la mecánica Niveles. | Mostrar 4 de 5 aciertos, la apertura de `[1, 2]` y el nivel 3 cerrado con valores reales del curso inicial. |
 | 2026-12-04 | Implementar la entrada del niño por código de clase, alias y avatar. | Cumplir H3 mediante rutas API, páginas HTML y una sesión de Starlette. |
 | 2026-12-04 | Registrar la actividad «Entrada del niño» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt, el resultado y la corrección aplicada durante la actividad. |
 | 2026-12-04 | Implementar la experiencia de juego y el registro de intentos. | Permitir que el niño complete preguntas con revisión del servidor y guardar sus resultados con la hora de Colombia. |
 | 2026-12-04 | Limitar en el servicio las preguntas preparadas para jugar a sus campos públicos. | Evitar incluir la respuesta correcta antes de que el niño responda. |
 | 2026-12-04 | Corregir la presentación de las actividades en `/juego`. | Mostrar cada enlace como una tarjeta de bloque y aplicar estilos de interacción visibles, con una nueva caché PWA. |
 | 2026-12-04 | Registrar la sección «Pantalla de juego» en `prompts/taller-9-mvp.md`. | Conservar el prompt, el objetivo y los resultados de la implementación del juego. |
+| 2026-12-04 | Implementar la mecánica Niveles en el servicio, la API y las pantallas del niño. | Abrir cada actividad con el mejor intento de 80 % o más, bloquear niveles cerrados y mostrar el progreso actualizado. |
+| 2026-12-04 | Centralizar el umbral de Niveles en `UMBRAL_NIVELES`. | Mantener el valor de la regla en una única constante con nombre y evitar duplicarlo en la interfaz. |
+| 2026-12-04 | Registrar «Regla de la mecánica» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt y los resultados de la implementación de Niveles. |
 
 ## Siguiente paso
 
-Continuar el taller 9: implementar la regla de la mecánica Niveles, incluida la apertura
-del siguiente nivel al alcanzar al menos 80 % y mantener abiertos los niveles ya desbloqueados.
+Continuar el taller 9: revisar el estado de avance y resolver las dudas abiertas de la
+especificación del MVP.

@@ -85,3 +85,36 @@ python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/te
 ```
 **Resultado:** se implementaron las rutas protegidas y los servicios de juego, la validación y persistencia de intentos con fecha de Colombia, las plantillas y el cliente JavaScript. Durante la revisión se ajustó el servicio para preparar cada pregunta solo con `id`, `enunciado` y `opciones`; también se corrigió la presentación de las tarjetas de `/juego` y se actualizó la caché PWA. Ruff pasó y las 46 pruebas pasaron; además se validaron la sintaxis de JavaScript y los flujos de juego, página y salida. No se modificaron archivos de pruebas.
 
+## Regla de la mecánica
+
+**Objetivo:** implementar la mecánica Niveles según su contrato y mostrar el progreso y el acceso a cada nivel en las pantallas del niño.
+**Herramienta y modelo:** Copilot SDK en VS Code, gpt-6-luna.
+**Prompt:**
+```text
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI, SQLModel y reglas de juegos educativos.
+
+## Objetivo
+Implementar la regla de la mecánica del proyecto, descrita en specs/contrato-mecanica.md, y mostrar su estado al niño en las pantallas del juego.
+
+## Contexto
+Lee AGENTS.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md, app/modelos/__init__.py, app/datos_iniciales.py, app/servicios/fechas.py, app/servicios/juego.py, app/rutas/juego.py, app/rutas/paginas.py, app/templates/juego.html, app/templates/jugar.html, app/static/juego.js, tests/aceptacion/conftest.py y el archivo tests/aceptacion/test_mecanica_*.py del proyecto. La prueba es el contrato: si el código y la prueba no coinciden, se corrige el código.
+
+## Restricciones
+- La regla va en un archivo nuevo app/servicios/mecanica.py, con los nombres exactos del contrato. Las funciones que calculan la regla no dependen de FastAPI.
+- app/servicios/mecanica.py define siempre al_registrar_intento(sesion, nino_id) y progreso(sesion, nino_id). POST /api/intentos llama a al_registrar_intento después de guardar el intento. GET /api/progreso, en app/rutas/juego.py, devuelve progreso para el niño de la sesión, o 401 sin sesión.
+- Si el contrato define modelos nuevos, se agregan en app/modelos/__init__.py. Si define endpoints adicionales, van en un router propio registrado en app/main.py.
+- Las pantallas se modifican como indica la sección Pantallas del contrato, sin cambiar las rutas de las páginas. Lo que el niño ve de la mecánica se obtiene de progreso o de los endpoints del contrato.
+- No modifiques ningún archivo de la carpeta tests, specs/contrato-mecanica.md ni requirements.txt.
+
+## Formato de salida
+Antes de escribir código, muestra el plan con las rutas completas de los archivos y espera mi aprobación.
+
+## Ejemplo
+Con la mecánica Niveles, si un niño obtiene 4 aciertos de 5 (80 %) en la actividad «Animales en inglés» de orden 1, progreso devuelve {"niveles_abiertos": [1, 2]}. En /juego, el nivel 2 «Colores en inglés» se muestra como enlace y el nivel 3 «Números en inglés» se muestra como «Nivel cerrado» hasta superar el nivel 2. Un resultado posterior de 3 aciertos de 5 no cierra el nivel 2 ya abierto.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluida la prueba de la mecánica, y ruff check . no reporta errores. Si después de 3 intentos no se cumple, detente y explica el problema.
+```
+**Resultado:** se implementó `app/servicios/mecanica.py` con `niveles_abiertos`, `al_registrar_intento` y `progreso`; el umbral quedó centralizado en `UMBRAL_NIVELES = 80`. Se añadió `GET /api/progreso`, se conectó el hook después de guardar intentos y se actualizaron las pantallas para distinguir niveles abiertos y cerrados, redirigir el acceso a los cerrados e informar el progreso al terminar. Ruff pasó y las 54 pruebas pasaron; también se verificaron los enlaces, redirects y la sintaxis de JavaScript. No se modificaron archivos de pruebas ni el contrato.
+

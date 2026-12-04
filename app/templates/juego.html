@@ -15,13 +15,22 @@
   <p class="subtitulo">Elige una actividad para jugar.</p>
   <section class="actividades" aria-label="Actividades disponibles">
     {% for actividad, preguntas in actividades %}
+    {% if actividad.orden in progreso.niveles_abiertos %}
     <a class="tarjeta actividad-enlace" href="/juego/{{ actividad.id }}">
+    {% else %}
+    <article class="tarjeta actividad-enlace">
+    {% endif %}
       <h2>{{ actividad.titulo }}</h2>
       {% if actividad.descripcion %}
       <p>{{ actividad.descripcion }}</p>
       {% endif %}
+      {% if actividad.orden in progreso.niveles_abiertos %}
       <span>{{ preguntas|length }} preguntas</span>
     </a>
+    {% else %}
+      <span>Nivel cerrado</span>
+    </article>
+    {% endif %}
     {% else %}
     <p class="tarjeta">Todavía no hay actividades disponibles.</p>
     {% endfor %}
