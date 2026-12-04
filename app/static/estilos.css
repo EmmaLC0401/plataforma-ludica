@@ -86,3 +86,27 @@ h1 {
 
 .ayuda { font-size: 0.95rem; }
 .pie { margin-top: 32px; font-size: 0.85rem; color: #6b5f80; }
+
+.avatar-perfil { display: block; margin: 0 auto 16px; }
+.actividades { display: grid; gap: 16px; }
+.actividad-enlace {
+  display: block;
+  color: var(--texto);
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.actividad-enlace:hover { transform: translateY(-2px); }
+.actividad-enlace:focus-visible {
+  outline: 3px solid var(--morado);
+  outline-offset: 3px;
+}
+.actividad-enlace h2 { margin: 0 0 8px; color: var(--morado); }
+.actividad-enlace p { margin: 8px 0; }
+.actividad-enlace span, .progreso { color: #6b5f80; font-size: 0.95rem; }
+.opciones { display: grid; gap: 12px; margin-top: 20px; }
+.opciones .boton { width: 100%; }
+.boton:disabled { cursor: wait; opacity: 0.7; }
+.feedback { font-weight: 700; color: var(--coral); }
+.feedback-correcta { color: #168579; }
+.boton-enlace { margin-top: 16px; }

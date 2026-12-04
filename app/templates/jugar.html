@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ actividad.titulo }}{% endblock %}
+
+{% block contenido %}
+<main
+  id="juego"
+  class="contenedor"
+  data-actividad-id="{{ actividad.id }}"
+  aria-busy="true"
+>
+  <p class="subtitulo">Jugando como {{ nino.alias }}</p>
+  <h1>{{ actividad.titulo }}</h1>
+  {% if actividad.descripcion %}
+  <p class="subtitulo">{{ actividad.descripcion }}</p>
+  {% endif %}
+  <section id="contenido-juego" class="tarjeta" aria-live="polite">
+    <p id="estado-juego">Cargando la actividad…</p>
+  </section>
+  <a class="boton boton-enlace" href="/juego">Volver a mis actividades</a>
+</main>
+<script src="/static/juego.js" defer></script>
+{% endblock %}
