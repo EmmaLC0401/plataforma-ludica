@@ -1,4 +1,4 @@
-"""Endpoints de ingreso y salida del docente."""
+"""Endpoints de ingreso, salida y reporte del docente."""
 
 from pathlib import Path
 from typing import Annotated
@@ -10,6 +10,7 @@ from pydantic import BaseModel
 
 from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios import docentes as servicio_docentes
+from app.servicios import reporte as servicio_reporte
 
 router = APIRouter(tags=["Docente"])
 plantillas = Jinja2Templates(directory=Path(__file__).resolve().parent.parent / "templates")
@@ -80,7 +81,44 @@ def enviar_ingreso(
     return RedirectResponse("/docente/reporte", status_code=status.HTTP_303_SEE_OTHER)
 
 
+@router.get("/api/reporte")
+def reporte_api(
+    sesion: SesionDep,
+    docente: DocenteDep,
+    alias: str | None = None,
+) -> list[dict[str, int | str]]:
+    """Devuelve las métricas de progreso de los niños."""
+    return servicio_reporte.listar_progreso(sesion, alias)
+
+
 @router.get("/docente/reporte", response_class=HTMLResponse)
-def pagina_reporte(docente: DocenteDep) -> HTMLResponse:
-    """Proporciona el destino protegido del ingreso del docente."""
-    return HTMLResponse("<main><h1>Reporte del docente</h1></main>")
+def pagina_reporte(
+    request: Request,
+    sesion: SesionDep,
+    alias: str | None = None,
+) -> Response:
+    """Muestra el reporte o redirige al ingreso si no hay docente autenticado."""
+    docente_id = request.session.get("docente_id")
+    if not isinstance(docente_id, int):
+        return RedirectResponse("/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER)
+
+    docente = servicio_docentes.obtener_docente(sesion, docente_id)
+    if docente is None:
+        return RedirectResponse("/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER)
+
+    return plantillas.TemplateResponse(
+        request,
+        "reporte.html",
+        {
+            "docente": docente,
+            "alias": alias or "",
+            "filas": servicio_reporte.listar_progreso(sesion, alias),
+        },
+    )
+
+
+@router.post("/docente/salir")
+def salir_docente(request: Request) -> RedirectResponse:
+    """Cierra la sesión del docente y vuelve al formulario de ingreso."""
+    request.session.pop("docente_id", None)
+    return RedirectResponse("/docente/ingreso", status_code=status.HTTP_303_SEE_OTHER)
