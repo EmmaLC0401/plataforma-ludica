@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block titulo %}Entrar a la clase{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <h1>Entrar a mi clase</h1>
+  <p class="subtitulo">Escribe el código de tu clase para comenzar.</p>
+  <section class="tarjeta">
+    {% if error %}
+    <p role="alert">{{ error }}</p>
+    {% endif %}
+    <form action="/entrar" method="post">
+      <label for="codigo">Código de la clase</label>
+      <input id="codigo" name="codigo" value="{{ codigo or '' }}" required>
+      <button class="boton boton-principal" type="submit">Continuar</button>
+    </form>
+  </section>
+</main>
+{% endblock %}
