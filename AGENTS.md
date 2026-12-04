@@ -86,3 +86,4 @@ Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el
 - No hacer commit ni push: los hace el desarrollador.
 - Ejecutar Ruff antes de las pruebas y corregir el orden de imports que marque el linter.
 - Delegar en servicios también las consultas a la base de datos que necesitan las dependencias de rutas.
+- Para comprobar un redirect 303 con TestClient, usar `follow_redirects=False`; por defecto puede seguirlo.

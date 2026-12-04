@@ -22,8 +22,11 @@ entrada del niño permite consultar los alias por código de clase, elegir avata
 la sesión mediante `SessionMiddleware`. El niño puede listar y abrir actividades, responder
 preguntas con retroalimentación del servidor y guardar intentos con duración y fecha de
 Colombia; la pantalla de juego registra el resultado al completar todas las preguntas.
+El docente ingresa con usuario y contraseña almacenada mediante PBKDF2-SHA256; el acceso se
+mantiene en la sesión y protege la creación, actualización y eliminación de actividades. Si
+`DOCENTE_CONTRASENA` está configurada y aún no hay docentes, el inicio crea el usuario `docente`.
 
-Ruff pasó y las 54 pruebas pasaron con el entorno virtual del proyecto. También se verificaron
+Ruff pasó y las 66 pruebas pasaron con el entorno virtual del proyecto. También se verificaron
 la mecánica Niveles, los enlaces y redirects de niveles, la página de actividad, la carga de
 `juego.js`, el cierre de sesión y, en SQLite en memoria, la creación de tablas y la lectura
 de opciones JSON.
@@ -50,6 +53,8 @@ de opciones JSON.
 | 2026-12-04 | Implementar la mecánica Niveles en el servicio, la API y las pantallas del niño. | Abrir cada actividad con el mejor intento de 80 % o más, bloquear niveles cerrados y mostrar el progreso actualizado. |
 | 2026-12-04 | Centralizar el umbral de Niveles en `UMBRAL_NIVELES`. | Mantener el valor de la regla en una única constante con nombre y evitar duplicarlo en la interfaz. |
 | 2026-12-04 | Registrar «Regla de la mecánica» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt y los resultados de la implementación de Niveles. |
+| 2026-12-04 | Implementar el acceso del docente y proteger la gestión de actividades. | Guardar hashes PBKDF2-SHA256, mantener la autenticación en sesión y crear el docente inicial desde `DOCENTE_CONTRASENA`. |
+| 2026-12-04 | Registrar «Acceso del docente» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt, los criterios de aceptación y el resultado de la implementación. |
 
 ## Siguiente paso
 

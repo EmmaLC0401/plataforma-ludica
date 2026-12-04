@@ -118,3 +118,43 @@ python -m pytest -v pasa todas las pruebas, incluida la prueba de la mecánica, 
 ```
 **Resultado:** se implementó `app/servicios/mecanica.py` con `niveles_abiertos`, `al_registrar_intento` y `progreso`; el umbral quedó centralizado en `UMBRAL_NIVELES = 80`. Se añadió `GET /api/progreso`, se conectó el hook después de guardar intentos y se actualizaron las pantallas para distinguir niveles abiertos y cerrados, redirigir el acceso a los cerrados e informar el progreso al terminar. Ruff pasó y las 54 pruebas pasaron; también se verificaron los enlaces, redirects y la sintaxis de JavaScript. No se modificaron archivos de pruebas ni el contrato.
 
+## Acceso del docente
+
+**Objetivo:** implementar el ingreso del docente con usuario y contraseña y proteger la creación, actualización y eliminación de actividades.
+**Herramienta y modelo:** Copilot SDK en VS Code, gpt-6-luna.
+**Prompt:**
+```text
+## Rol
+Actúa como desarrollador backend con experiencia en FastAPI y en seguridad de aplicaciones web.
+
+## Objetivo
+Implementar el acceso del docente con usuario y contraseña, y proteger la gestión de actividades para que solo el docente pueda crear, modificar o eliminar actividades.
+
+## Contexto
+Lee AGENTS.md, specs/spec.md, app/modelos/__init__.py, app/rutas/dependencias.py, app/rutas/actividades.py, app/rutas/paginas.py, app/datos_iniciales.py, app/main.py, .env.example, tests/aceptacion/conftest.py, tests/aceptacion/test_docente.py y tests/aceptacion/test_actividades.py. Las pruebas son el contrato: si el código y la prueba no coinciden, se corrige el código.
+
+Contrato:
+- Añadir el modelo Docente con id, usuario único y hash_contrasena.
+- Implementar generar_hash y verificar_contrasena con hashlib.pbkdf2_hmac, SHA-256, 600 000 iteraciones, sal aleatoria de 16 bytes y formato pbkdf2_sha256$iteraciones$sal$hash; verificar con hmac.compare_digest.
+- Implementar crear_docente y autenticar en app/servicios/docentes.py.
+- POST /api/docente/ingreso autentica, guarda docente_id en la sesión y responde 200 con {"usuario"}, o 401 con credenciales incorrectas. POST /api/docente/salida responde 204 y elimina docente_id.
+- POST, PUT y DELETE de /api/actividades requieren un docente en sesión y responden 401 si no lo hay. GET sigue siendo público.
+- GET /docente/ingreso muestra un formulario con name="usuario" y name="contrasena". El envío correcto redirige con 303 a /docente/reporte; el incorrecto vuelve a mostrar el formulario con un aviso.
+- Al iniciar, si DOCENTE_CONTRASENA está configurada y aún no hay docentes, crear el usuario docente con esa contraseña.
+
+## Restricciones
+- La contraseña nunca se guarda ni se muestra: solo se conserva el hash y se lee de una variable de entorno.
+- docente_actual, que responde 401 si no hay docente en la sesión, va en app/rutas/dependencias.py y se utiliza con Annotated.
+- Las rutas del docente van en app/rutas/docente.py con tags=["Docente"].
+- La creación inicial va en app/datos_iniciales.py y se invoca desde el ciclo de vida de app/main.py, aunque ya existan otros datos en la base.
+- Añadir DOCENTE_CONTRASENA= sin valor a .env.example, con un comentario explicativo.
+- No usar bibliotecas externas para generar el hash. No modificar tests ni requirements.txt.
+
+## Ejemplo
+Sin ingreso, POST /api/actividades responde 401. Después de POST /api/docente/ingreso con credenciales válidas, la misma operación responde 201.
+
+## Criterio de éxito
+python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/test_docente.py y tests/aceptacion/test_actividades.py, y ruff check . no reporta errores.
+```
+**Resultado:** se añadió el modelo y los servicios del docente, el hash PBKDF2-SHA256, las rutas de ingreso y salida por API y formulario, y la dependencia que protege las operaciones de escritura de actividades. El docente inicial se crea desde `DOCENTE_CONTRASENA`, incluso si ya hay otros datos. Ruff pasó y las 66 pruebas pasaron en el entorno virtual; se verificaron además la creación idempotente y el redirect HTML 303. No se modificaron archivos de pruebas ni `requirements.txt`.
+
