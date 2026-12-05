@@ -18,18 +18,22 @@ e `Intento` están definidos en `app/modelos/`; `app/db.py` configura el motor d
 `DATABASE_URL` y proporciona la sesión. El modelo entidad-relación está en `specs/plan.md`.
 
 La API y las pantallas permiten gestionar actividades con preguntas de opción múltiple,
-identificar al niño mediante sesión, jugar y consultar el progreso. La respuesta a cada pregunta se comprueba en el servidor sin incluir la respuesta correcta en
-los datos iniciales del juego. El docente accede mediante sesión; su contraseña se persiste
-como hash PBKDF2-SHA256, no en texto plano. El reporte ofrece intentos, actividades distintas
-completadas y tiempo acumulado, con búsqueda por alias.
+identificar al niño mediante sesión, jugar y consultar el progreso. La respuesta a cada
+pregunta se comprueba en el servidor sin incluir la respuesta correcta en los datos iniciales
+del juego. El docente accede mediante sesión; su contraseña se persiste como hash
+PBKDF2-SHA256, no en texto plano. El reporte muestra el nivel actual y el mejor porcentaje
+por nivel, además de intentos, actividades distintas completadas y tiempo acumulado, con
+búsqueda por alias.
 
 Limitaciones operativas conocidas: en Render se usa SQLite sobre almacenamiento temporal; la
 pérdida de ese almacenamiento elimina los intentos y provoca que los datos iniciales y el
 docente se vuelvan a crear al iniciar. Además, `GET /api/actividades` es público y expone las
 respuestas correctas, y el navegador envía los aciertos acumulados del intento.
 
-La documentación principal se actualizó en `README.md`. `ruff check .` pasó y
-`python -m pytest -v` pasó las 71 pruebas en el entorno virtual del proyecto.
+La documentación principal se actualizó en `README.md`. En local, Ruff pasó y
+`python -m pytest -v` pasó las 73 pruebas en el entorno virtual del proyecto. Se comprobó
+también el inicio con una base SQLite temporal vacía. La instancia de Render no incluye aún
+los cambios locales del reporte.
 
 ## Decisiones
 
@@ -60,11 +64,12 @@ La documentación principal se actualizó en `README.md`. `ruff check .` pasó y
 | 2026-12-04 | Registrar «Reporte al docente» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt, las validaciones y los resultados de la implementación del reporte. |
 | 2026-12-04 | Comprobar cada respuesta en el servidor y no incluir la respuesta correcta en las preguntas entregadas al juego. | Evitar que el cliente conozca la solución antes de responder y dar retroalimentación basada en la comprobación del servidor. |
 | 2026-12-04 | Almacenar la contraseña docente como hash PBKDF2-SHA256 con sal aleatoria, no como texto plano. | Reducir el impacto de una exposición de la base de datos y permitir verificar contraseñas sin conservar su valor original. |
-| 2026-12-05 | Declarar el MVP como versión 1.0.0. | Las seis historias están implementadas y las verificaciones de Ruff y las 71 pruebas pasan. |
+| 2026-12-05 | Declarar el MVP como versión 1.0.0. | Las seis historias están implementadas y las verificaciones de Ruff y las 73 pruebas pasan. |
 | 2026-12-05 | Registrar «Versión 1.0» en `prompts/taller-9-mvp.md`. | Conservar el prompt aprobado y el resultado de la reescritura del README para facilitar su trazabilidad. |
+| 2026-12-05 | Añadir al reporte docente el nivel actual y el mejor porcentaje por nivel. | Completar los criterios de H6 y mostrar el progreso de niveles junto con las métricas existentes. |
 
 ## Siguiente paso
 
-Definir y priorizar con el cliente una actividad extra para la siguiente iteración. Como
-propuesta inicial, evaluar la exportación del reporte docente a CSV y acordar sus criterios
-de aceptación antes de implementarla.
+Enviar los cambios locales a GitHub para que se desplieguen en Render y verificar allí el
+reporte H6 actualizado. Para verificar H2 en Render, usar una instancia de prueba con base
+vacía; no reiniciar ni borrar la base de producción.
