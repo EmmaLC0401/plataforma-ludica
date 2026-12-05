@@ -194,3 +194,33 @@ python -m pytest -v pasa todas las pruebas, incluidas las de tests/aceptacion/te
 ```
 **Resultado:** se implementó la consulta agregada por niño, contando actividades distintas y devolviendo cero para quienes no tienen intentos. Se añadieron el endpoint JSON protegido, la página con filtro por alias y salida del docente, la conversión visual del tiempo a minutos y los estilos responsivos; también se actualizó la caché PWA. Ruff pasó y las 71 pruebas pasaron en el entorno virtual. Las 5 pruebas de aceptación del reporte y una comprobación manual de 2.5 minutos y salida 303 también pasaron. No se modificaron archivos de pruebas ni `requirements.txt`.
 
+## Versión 1.0
+
+**Objetivo:** reescribir `README.md` para la versión 1.0 de la plataforma, de modo que otra persona pueda comprender el producto, ejecutarlo localmente y publicarlo.
+**Herramienta y modelo:** Copilot SDK en VS Code; el modelo utilizado no quedó registrado en el historial local.
+**Prompt:**
+```text
+## Rol
+Actúa como redactor técnico con experiencia en la documentación de proyectos de software.
+
+## Objetivo
+Reescribir README.md para la versión 1.0 de la plataforma lúdica, de modo que otra persona pueda entender el producto, ejecutarlo en su equipo y publicarlo.
+
+## Contexto
+Lee AGENTS.md, STATE.md, specs/spec.md, specs/respuestas-cliente.md, specs/contrato-mecanica.md, app/proyecto.py, requirements.txt, .env.example, render.yaml y .github/workflows.
+
+## Restricciones
+- El README tiene estas secciones, en este orden: Descripción, con el curso, la mecánica y a quién sirve; Funcionalidades, con una línea por historia de specs/spec.md; Requisitos; Ejecución local, con la creación del entorno virtual, la instalación de dependencias, la definición de SECRET_KEY y DOCENTE_CONTRASENA en PowerShell y el inicio del servidor; Pruebas, con pytest y Ruff; Despliegue, con Render, la variable DOCENTE_CONTRASENA y el CI; Dirección pública, tomada de URL_PUBLICA en app/proyecto.py; Limitaciones conocidas.
+- En Limitaciones conocidas se explica que en Render la base de datos es SQLite en un disco temporal; que en el plan gratuito ese disco se borra con cada despliegue y al reactivar el servicio después de una suspensión por inactividad; que con él se pierden los intentos, y que el contenido inicial y el docente se crean de nuevo al iniciar. También se explica que GET /api/actividades es público y muestra las respuestas correctas, y que los aciertos de cada intento los envía el navegador.
+- Cada comando va en un bloque de código y se puede copiar tal como está. Donde se necesite una contraseña o una clave, se escribe un valor de ejemplo entre corchetes, por ejemplo [contraseña del docente].
+- Lenguaje académico, neutro e impersonal, sin expresiones coloquiales.
+- Solo modifica README.md.
+
+## Formato de salida
+Antes de escribir, muestra el índice de secciones con una línea sobre el contenido de cada una y espera mi aprobación.
+
+## Criterio de éxito
+README.md tiene las ocho secciones, no contiene contraseñas ni claves reales, y python -m pytest -v y ruff check . siguen sin errores.
+```
+**Resultado:** se presentó el índice de las ocho secciones y se esperó la aprobación antes de modificar el README. El documento se reescribió con información del producto, ejecución local, pruebas, despliegue y limitaciones conocidas, usando valores de ejemplo entre corchetes para las variables sensibles. Ruff pasó y las 71 pruebas pasaron en el entorno virtual del proyecto.
+
