@@ -87,3 +87,4 @@ Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el
 - Ejecutar Ruff antes de las pruebas y corregir el orden de imports que marque el linter.
 - Delegar en servicios también las consultas a la base de datos que necesitan las dependencias de rutas.
 - Para comprobar un redirect 303 con TestClient, usar `follow_redirects=False`; por defecto puede seguirlo.
+- Los campos datetime se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.

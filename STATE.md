@@ -4,34 +4,32 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Estado actual
 
-La aplicación FastAPI ofrece la página de inicio (`/`), el indicador de salud (`/salud`),
-los datos del proyecto (`/api/proyecto`), la versión (`/api/version`) y la documentación
-(`/docs`), además de recursos de PWA. Al iniciar crea las tablas de SQLModel. Los modelos
-`Clase`, `Nino`, `Actividad`, `Pregunta` e `Intento` están definidos en `app/modelos/`;
-`app/db.py` configura el motor desde `DATABASE_URL` y proporciona la dependencia de sesión.
-El modelo ER está documentado en `specs/plan.md`.
+El MVP del curso Inglés con la mecánica Niveles está completo y se identifica como versión
+1.0.0 en `app/proyecto.py`. Están implementadas las seis historias de `specs/spec.md`: gestión
+de actividades; carga inicial idempotente; entrada del niño por código, alias y avatar; juego
+con retroalimentación por respuesta e intentos; desbloqueo progresivo de niveles; y reporte
+docente del progreso y las métricas.
 
-La especificación del MVP está terminada en `specs/spec.md`: contiene las seis historias,
-sus criterios Dado/Cuando/Entonces, los requisitos y las dudas abiertas. El modelo de datos
-de SQLModel y el diagrama entidad-relación están terminados, con las entidades Clase,
-Nino, Actividad, Pregunta e Intento. La API de actividades permite crear, listar, consultar,
-actualizar y eliminar actividades con sus preguntas, y valida el contrato mediante esquemas
-Pydantic. La carga inicial está terminada: crea una clase, tres niños y tres actividades de
-cinco preguntas del curso Inglés solo cuando la base de datos no tiene ninguna clase. La
-entrada del niño permite consultar los alias por código de clase, elegir avatar y mantener
-la sesión mediante `SessionMiddleware`. El niño puede listar y abrir actividades, responder
-preguntas con retroalimentación del servidor y guardar intentos con duración y fecha de
-Colombia; la pantalla de juego registra el resultado al completar todas las preguntas.
-El docente ingresa con usuario y contraseña almacenada mediante PBKDF2-SHA256; el acceso se
-mantiene en la sesión y protege la creación, actualización y eliminación de actividades. Si
-`DOCENTE_CONTRASENA` está configurada y aún no hay docentes, el inicio crea el usuario `docente`.
-El docente también consulta el reporte de intentos, actividades distintas y tiempo acumulado
-por niño, con búsqueda por alias en la API y en la página protegida.
+La aplicación FastAPI ofrece la página de inicio (`/`), el indicador de salud (`/salud`), los
+datos del proyecto (`/api/proyecto`), la versión (`/api/version`), la API y la documentación
+(`/docs`), además de recursos PWA. Al iniciar crea las tablas SQLModel y, si corresponde, el
+contenido inicial y el docente. Los modelos `Clase`, `Nino`, `Docente`, `Actividad`, `Pregunta`
+e `Intento` están definidos en `app/modelos/`; `app/db.py` configura el motor desde
+`DATABASE_URL` y proporciona la sesión. El modelo entidad-relación está en `specs/plan.md`.
 
-Ruff pasó y las 71 pruebas pasaron con el entorno virtual del proyecto. También se verificaron
-la mecánica Niveles, los enlaces y redirects de niveles, la página de actividad, la carga de
-`juego.js`, el cierre de sesión y, en SQLite en memoria, la creación de tablas y la lectura
-de opciones JSON.
+La API y las pantallas permiten gestionar actividades con preguntas de opción múltiple,
+identificar al niño mediante sesión, jugar y consultar el progreso. La respuesta a cada pregunta se comprueba en el servidor sin incluir la respuesta correcta en
+los datos iniciales del juego. El docente accede mediante sesión; su contraseña se persiste
+como hash PBKDF2-SHA256, no en texto plano. El reporte ofrece intentos, actividades distintas
+completadas y tiempo acumulado, con búsqueda por alias.
+
+Limitaciones operativas conocidas: en Render se usa SQLite sobre almacenamiento temporal; la
+pérdida de ese almacenamiento elimina los intentos y provoca que los datos iniciales y el
+docente se vuelvan a crear al iniciar. Además, `GET /api/actividades` es público y expone las
+respuestas correctas, y el navegador envía los aciertos acumulados del intento.
+
+La documentación principal se actualizó en `README.md`. `ruff check .` pasó y
+`python -m pytest -v` pasó las 71 pruebas en el entorno virtual del proyecto.
 
 ## Decisiones
 
@@ -60,8 +58,13 @@ de opciones JSON.
 | 2026-12-04 | Ajustar el ejemplo de `prompt9.md` a los alias iniciales. | Usar `colibri` y `tortuga`, coherentes con `app/datos_iniciales.py`. |
 | 2026-12-04 | Implementar el reporte de progreso del docente. | Consultar intentos, actividades distintas y tiempo acumulado por niño, con filtro por alias y página autenticada. |
 | 2026-12-04 | Registrar «Reporte al docente» en `prompts/taller-9-mvp.md`. | Conservar el objetivo, el prompt, las validaciones y los resultados de la implementación del reporte. |
+| 2026-12-04 | Comprobar cada respuesta en el servidor y no incluir la respuesta correcta en las preguntas entregadas al juego. | Evitar que el cliente conozca la solución antes de responder y dar retroalimentación basada en la comprobación del servidor. |
+| 2026-12-04 | Almacenar la contraseña docente como hash PBKDF2-SHA256 con sal aleatoria, no como texto plano. | Reducir el impacto de una exposición de la base de datos y permitir verificar contraseñas sin conservar su valor original. |
+| 2026-12-05 | Declarar el MVP como versión 1.0.0. | Las seis historias están implementadas y las verificaciones de Ruff y las 71 pruebas pasan. |
+| 2026-12-05 | Registrar «Versión 1.0» en `prompts/taller-9-mvp.md`. | Conservar el prompt aprobado y el resultado de la reescritura del README para facilitar su trazabilidad. |
 
 ## Siguiente paso
 
-Continuar el taller 9: revisar el estado de avance y resolver las dudas abiertas de la
-especificación del MVP.
+Definir y priorizar con el cliente una actividad extra para la siguiente iteración. Como
+propuesta inicial, evaluar la exportación del reporte docente a CSV y acordar sus criterios
+de aceptación antes de implementarla.
