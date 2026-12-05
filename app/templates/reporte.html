@@ -19,6 +19,8 @@
         <thead>
           <tr>
             <th scope="col">Niño</th>
+            <th scope="col">Nivel actual</th>
+            <th scope="col">Mejores porcentajes por nivel</th>
             <th scope="col">Intentos</th>
             <th scope="col">Actividades completadas</th>
             <th scope="col">Tiempo de juego (min)</th>
@@ -37,13 +39,34 @@
               >
               {{ fila.alias }}
             </th>
+            <td>
+              {% if fila.nivel_actual is not none %}
+              Nivel {{ fila.nivel_actual }}
+              {% else %}
+              Sin niveles
+              {% endif %}
+            </td>
+            <td>
+              <ul class="reporte-niveles">
+                {% for nivel in fila.mejores_porcentajes %}
+                <li>
+                  Nivel {{ nivel.nivel }}:
+                  {% if nivel.porcentaje is not none %}
+                  {{ "%.1f"|format(nivel.porcentaje) }} %
+                  {% else %}
+                  Sin intentos
+                  {% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+            </td>
             <td>{{ fila.intentos }}</td>
             <td>{{ fila.actividades_completadas }}</td>
             <td>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }}</td>
           </tr>
           {% else %}
           <tr>
-            <td colspan="4">No hay niños que coincidan con la búsqueda.</td>
+            <td colspan="6">No hay niños que coincidan con la búsqueda.</td>
           </tr>
           {% endfor %}
         </tbody>

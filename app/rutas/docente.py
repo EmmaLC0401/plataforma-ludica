@@ -21,6 +21,22 @@ class CredencialesDocente(BaseModel):
     contrasena: str
 
 
+class MejorPorcentajeNivel(BaseModel):
+    nivel: int
+    porcentaje: float | None
+
+
+class ProgresoNino(BaseModel):
+    nino_id: int
+    alias: str
+    avatar: str
+    nivel_actual: int | None
+    mejores_porcentajes: list[MejorPorcentajeNivel]
+    intentos: int
+    actividades_completadas: int
+    tiempo_juego_segundos: int
+
+
 @router.post("/api/docente/ingreso")
 def ingreso_api(
     credenciales: CredencialesDocente,
@@ -86,7 +102,7 @@ def reporte_api(
     sesion: SesionDep,
     docente: DocenteDep,
     alias: str | None = None,
-) -> list[dict[str, int | str]]:
+) -> list[ProgresoNino]:
     """Devuelve las métricas de progreso de los niños."""
     return servicio_reporte.listar_progreso(sesion, alias)
 

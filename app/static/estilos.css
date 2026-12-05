@@ -135,6 +135,7 @@ h1 {
 .tabla-reporte thead th { color: var(--morado); }
 .tabla-reporte tbody th { white-space: nowrap; }
 .avatar-reporte { margin-right: 8px; vertical-align: middle; }
+.reporte-niveles { margin: 0; padding-left: 20px; min-width: 130px; }
 
 @media (max-width: 600px) {
   .busqueda-reporte { align-items: stretch; flex-direction: column; }
